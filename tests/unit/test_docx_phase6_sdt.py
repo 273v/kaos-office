@@ -22,7 +22,7 @@ from pathlib import Path
 from kaos_content.model.blocks import Div, Paragraph
 from kaos_content.model.inlines import Span
 from kaos_content.traversal import find_by_type
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.reader import parse_docx
 from kaos_office.docx.writer import write_docx

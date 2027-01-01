@@ -89,7 +89,7 @@ class ContentTypeMap:
 
     def serialize(self) -> bytes:
         """Serialize to [Content_Types].xml bytes."""
-        from lxml import etree  # ty: ignore[unresolved-import]
+        from lxml import etree  # ty: ignore[missing-module-member]
 
         ns = "http://schemas.openxmlformats.org/package/2006/content-types"
         root = etree.Element(f"{{{ns}}}Types", nsmap={None: ns})

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from kaos_core.logging import get_logger
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.ooxml.namespace import (
     A_BLIP,

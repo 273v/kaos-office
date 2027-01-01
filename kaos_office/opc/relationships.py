@@ -144,7 +144,7 @@ class RelationshipManager:
 
     def serialize(self) -> bytes:
         """Serialize to .rels XML bytes."""
-        from lxml import etree  # ty: ignore[unresolved-import]
+        from lxml import etree  # ty: ignore[missing-module-member]
 
         root = etree.Element("Relationships", nsmap={None: _RELS_NS})
 

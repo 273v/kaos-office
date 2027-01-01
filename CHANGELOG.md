@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Minimum versions raised past known vulnerabilities.** `lxml>=6.1.0`, and
+  `pillow>=13.0.0` is now a direct requirement, because `python-pptx` reads
+  embedded pictures through it and accepts any version. The lock file also
+  moves to fixed releases of `certifi` and `pyjwt`.
+
 ## [0.1.7] — 2026-09-23
 
 ### Fixed

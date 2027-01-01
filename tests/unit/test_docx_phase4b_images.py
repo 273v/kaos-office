@@ -29,7 +29,7 @@ from kaos_content.model.blocks import Paragraph
 from kaos_content.model.document import ContentDocument
 from kaos_content.model.inlines import Image, Text
 from kaos_content.traversal import find_by_type
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.reader import parse_docx
 from kaos_office.docx.writer import write_docx, write_docx_bytes
@@ -449,7 +449,7 @@ class TestImageIsValidAgainstCalamineOrPython_docx:
 
     def test_python_docx_can_parse_our_output(self, tmp_path: Path) -> None:
         pytest.importorskip("docx")
-        import docx  # ty: ignore[unresolved-import]
+        import docx  # ty: ignore[import-not-found]
 
         doc = _doc_with_image(_png_data_uri(), alt="smoke", width=72.0, height=72.0)
         out = tmp_path / "smoke.docx"
