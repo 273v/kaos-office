@@ -21,7 +21,7 @@ import zipfile
 from kaos_content.model.blocks import Paragraph
 from kaos_content.model.document import ContentDocument
 from kaos_content.model.inlines import Text
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.writer import write_docx_bytes
 from kaos_office.ooxml.namespace import (

@@ -43,11 +43,9 @@ classifiers = [
 dependencies = [
   "kaos-content[markdown]>=0.1.3,<0.2",
   "kaos-core>=0.1.0,<0.2",
-  # lxml 5.3 (2024-10) is the first release shipping cpython-3.13
-  # wheels; older minor versions need libxml2 / libxslt source builds
-  # on 3.13. Bumping the declared minimum keeps the min-deps CI gate
-  # honest. lxml 6.x is what the highest-resolution lock pulls.
-  "lxml>=5.3",
+  # lxml 6.1.0 fixes PYSEC-2026-87. It also ships cpython-3.13 wheels,
+  # which the min-deps CI gate needs to avoid a source build.
+  "lxml>=6.1.0",
   # python-pptx is a base dep, not an extra: `parse_pptx()` is part
   # of the package's advertised core surface (README quick-start lists
   # PPTX alongside DOCX + XLSX) and the 5 read-only PPTX MCP tools
@@ -56,6 +54,10 @@ dependencies = [
   # writer-only) made the README's base-install claim false —
   # audit-04/kaos-office.md F-001.
   "python-pptx>=1.0",
+  # python-pptx reads embedded pictures through Pillow but allows any
+  # version. Releases before 13.0.0 have known memory-safety and
+  # resource-exhaustion vulnerabilities.
+  "pillow>=13.0.0",
 ]
 
 [project.scripts]
@@ -101,7 +103,7 @@ dev = [
   "pytest-asyncio>=0.26.0",
   "pytest-cov>=6.0.0",
   "ruff>=0.16.4",
-  "ty>=0.0.34,<0.1",
+  "ty>=0.0.115,<0.1",
 ]
 
 [project.urls]
@@ -148,6 +150,9 @@ addopts = [
 markers = [
   "integration: end-to-end behavior checks",
   "unit: focused unit checks",
+  "live: tests that need real provider APIs and credentials",
+  "network: tests that need public network access",
+  "slow: long-running checks",
 ]
 
 [tool.coverage.run]
@@ -184,7 +189,7 @@ include = ["kaos_office", "tests"]
 # third-party tools (mammoth, markitdown, docling) for head-to-head
 # comparisons. Runtime imports are gated behind import-error catches
 # or pytest.importorskip; ty resolves modules statically and would
-# otherwise emit unresolved-import errors. Re-include the
+# otherwise emit import-not-found errors. Re-include the
 # integration/test_mcp_*_pipeline.py and test_live_verification.py
 # files once kaos-mcp / kaos-pdf ship and the [mcp] extra returns at
 # 0.1.0a2.

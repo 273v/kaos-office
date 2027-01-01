@@ -26,7 +26,7 @@ from kaos_content.model.blocks import Paragraph
 from kaos_content.model.document import ContentDocument
 from kaos_content.model.inlines import Text
 from kaos_content.model.metadata import DocumentMetadata, PageSetup, Section
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.reader import parse_docx
 from kaos_office.docx.writer import write_docx, write_docx_bytes
@@ -267,7 +267,7 @@ class TestPythonDocxAcceptsMultiSection:
 
     def test_python_docx_parses_two_section_output(self, tmp_path: Path) -> None:
         pytest.importorskip("docx")
-        import docx  # ty: ignore[unresolved-import]
+        import docx  # ty: ignore[import-not-found]
 
         doc = ContentDocument(
             body=(_para("s1"), _para("s2")),

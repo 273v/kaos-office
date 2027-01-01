@@ -30,7 +30,7 @@ from kaos_core.path_resolver import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator
+    from collections.abc import AsyncGenerator
 
 OfficeFormat = Literal["docx", "pptx", "xlsx"]
 
@@ -68,7 +68,7 @@ async def resolve_office_input(
     context: KaosContext | None,
     *,
     format: OfficeFormat,
-) -> AsyncIterator[ResolvedInput]:
+) -> AsyncGenerator[ResolvedInput]:
     """Resolve an agent-supplied office file path to a real on-disk file.
 
     Yields a :class:`~kaos_core.path_resolver.ResolvedInput` whose

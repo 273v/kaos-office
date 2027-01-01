@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> None:
         # is not yet on PyPI, so ty cannot statically resolve the import
         # in the per-module repo. The runtime ImportError below handles
         # the missing-package case at call time.
-        from kaos_mcp import KaosMCPServer, KaosMCPSettings  # ty: ignore[unresolved-import]
+        from kaos_mcp import KaosMCPServer, KaosMCPSettings  # ty: ignore[import-not-found]
     except ImportError:
         print(
             "Error: MCP server requires the 'mcp' extra.\n"

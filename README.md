@@ -22,9 +22,9 @@ annotations, tracked changes, and per-section page setup); XLSX produces
 The package also ships 18 read / write MCP tools and a 13-subcommand
 admin CLI for agentic workflows.
 
-The base install is intentionally small — four runtime dependencies
-(`kaos-content[markdown]`, `kaos-core`, `lxml`, `python-pptx`) and no
-compiled native code beyond the `lxml` wheel. DOCX and XLSX read /
+The base install is intentionally small — five runtime dependencies
+(`kaos-content[markdown]`, `kaos-core`, `lxml`, `python-pptx`, `pillow`)
+and no compiled native code beyond the `lxml` and `pillow` wheels. DOCX and XLSX read /
 write paths use `lxml` directly so they stay symmetric; PPTX read /
 write goes through `python-pptx` (MIT) — both `parse_pptx()` and
 `write_pptx()` work without any extras. `[pptx]` is now a no-op alias
@@ -52,8 +52,8 @@ uv add 'kaos-office[nlp]>=0.1.0'
 ```
 
 `kaos-office` requires Python **3.13** or newer (3.14 is supported).
-The package is pure Python — the only native code is the `lxml` wheel,
-which has prebuilt wheels for Linux, macOS, and Windows on x86_64 and
+The package is pure Python — the only native code is in `lxml` and
+`pillow`, which have prebuilt wheels for Linux, macOS, and Windows on x86_64 and
 arm64.
 
 ## Quick start
@@ -162,7 +162,7 @@ the file opens in any viewer) and translates internally to the
 | Aspect | |
 |---|---|
 | **Python** | 3.13, 3.14 |
-| **OS** | Linux, macOS, Windows (pure-Python wheel; the only native code is the `lxml` wheel) |
+| **OS** | Linux, macOS, Windows (pure-Python wheel; the only native code is in the `lxml` and `pillow` wheels) |
 | **Maturity** | 0.1.0 GA. The public API is documented in `kaos_office.__all__`. |
 | **Stability policy** | Pre-1.0: minor bumps may change behaviour. Every change is documented in [`CHANGELOG.md`](CHANGELOG.md). The MCP tool surface (`kaos-office-*` names) and the `KAOS_OFFICE_*` environment-variable namespace are public API and follow the same policy. |
 | **Test coverage** | 492 unit tests plus a 144-test integration tier covering DOCX / PPTX / XLSX round-trip fidelity against real-world fixtures. Bounded unit gate (`pytest tests/unit -q --no-cov`) finishes in ~30s. |

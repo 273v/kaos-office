@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.numbering.definitions import (
     AbstractNum,

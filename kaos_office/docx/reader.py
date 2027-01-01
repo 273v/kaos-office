@@ -38,7 +38,7 @@ from kaos_content.model.inlines import (
 from kaos_content.model.metadata import PageSetup, Section, SectionBreakType
 from kaos_content.model.table import Cell, Row, TableSection
 from kaos_core.logging import get_logger
-from lxml import etree  # ty: ignore[unresolved-import]
+from lxml import etree  # ty: ignore[missing-module-member]
 
 from kaos_office.docx.metadata import DocxMetadata
 from kaos_office.docx.numbering import (
